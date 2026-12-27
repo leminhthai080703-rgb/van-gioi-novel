@@ -17,7 +17,16 @@ main{max-width:760px;margin:auto;padding:16px}.hero{display:flex;gap:16px;align-
 <section class="panel"><div class="section-head"><h2>Danh sách chương</h2><small>630 chương</small></div><div class="chapter-tools"><input id="search" placeholder="Tìm số chương..." oninput="filterChapters()"><select id="sort" onchange="renderChapters()"><option value="new">Mới nhất trước</option><option value="old">Cũ nhất trước</option></select></div><div id="chapters"></div><div class="empty" id="empty">Không tìm thấy chương phù hợp.</div></section>
 <section class="panel"><div class="section-head"><h2>Đánh giá độc giả</h2><small class="stars">★★★★☆ 8.9/10</small></div><div class="review"><b>Đạo hữu Mây Trắng</b><br>“Mạch truyện cuốn, thế giới tu tiên được mở rộng khá hấp dẫn.”</div><div class="review"><b>Kiếm Khách Vô Danh</b><br>“Nhân vật có mục tiêu rõ ràng, mong tác giả cập nhật đều.”</div><button class="more" onclick="toast('Tính năng đánh giá sẽ được kết nối sau.')">Xem tất cả đánh giá →</button></section>
 </main>
-<nav><a href="index.html"><b>⌂</b>Trang chủ</a><a href="#"><b>⌕</b>Khám phá</a><a class="active" href="#"><b>▤</b>Truyện</a><a href="#"><b>♛</b>Xếp hạng</a><a href="#"><b>♙</b>Cá nhân</a></nav><div class="toast" id="toast"></div>
+<nav class="vg-nav">
+<a href="index.html" data-page="home"><b>⌂</b>Trang chủ</a>
+<a href="explore.html" data-page="explore"><b>⌕</b>Khám phá</a>
+<a href="bookshelf.html" data-page="bookshelf"><b>▤</b>Tủ sách</a>
+<a href="ranking.html" data-page="ranking"><b>♜</b>Xếp hạng</a>
+<a href="profile.html" data-page="profile"><b>◉</b>Cá nhân</a>
+</nav>
+<script>
+(()=>{const file=location.pathname.split('/').pop()||'index.html';const map={'index.html':'home','explore.html':'explore','bookshelf.html':'bookshelf','ranking.html':'ranking','profile.html':'profile'};const current=map[file];document.querySelectorAll('.vg-nav a').forEach(a=>{if(a.dataset.page===current)a.classList.add('active')})})();
+</script><div class="toast" id="toast"></div>
 <script>
 const data=Array.from({length:20},(_,i)=>({n:630-i,title:['Con đường phía trước','Bí cảnh mở ra','Cuộc gặp bất ngờ','Linh khí dị động','Một bước đột phá'][i%5],date:i<2?'Hôm nay':i<6?'Hôm qua':'12/12/2026'}));
 function renderChapters(){let q=document.getElementById('search').value.trim();let list=data.filter(x=>String(x.n).includes(q));if(document.getElementById('sort').value==='old')list.reverse();let box=document.getElementById('chapters');box.innerHTML=list.map(x=>`<div class="chapter"><a href="reader.html">Chương ${x.n}: ${x.title}</a><small>${x.date}</small></div>`).join('');document.getElementById('empty').style.display=list.length?'none':'block'}

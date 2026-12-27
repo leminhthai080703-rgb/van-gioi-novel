@@ -73,7 +73,16 @@ nav a{color:#aab4c2;text-decoration:none;text-align:center;font-size:11px;min-wi
  </section>
 </main>
 <footer>VẠN GIỚI · Thế giới truyện vô tận<br>Đọc truyện thuận tiện trên mọi thiết bị.</footer>
-<nav><a class="active" href="#"><b>⌂</b>Trang chủ</a><a href="#library"><b>⌕</b>Khám phá</a><a href="#library"><b>▤</b>Tủ sách</a><a href="#top"><b>♜</b>Xếp hạng</a><a href="#realm"><b>◉</b>Cá nhân</a></nav>
+<nav class="vg-nav">
+<a href="index.html" data-page="home"><b>⌂</b>Trang chủ</a>
+<a href="explore.html" data-page="explore"><b>⌕</b>Khám phá</a>
+<a href="bookshelf.html" data-page="bookshelf"><b>▤</b>Tủ sách</a>
+<a href="ranking.html" data-page="ranking"><b>♜</b>Xếp hạng</a>
+<a href="profile.html" data-page="profile"><b>◉</b>Cá nhân</a>
+</nav>
+<script>
+(()=>{const file=location.pathname.split('/').pop()||'index.html';const map={'index.html':'home','explore.html':'explore','bookshelf.html':'bookshelf','ranking.html':'ranking','profile.html':'profile'};const current=map[file];document.querySelectorAll('.vg-nav a').forEach(a=>{if(a.dataset.page===current)a.classList.add('active')})})();
+</script>
 <script>
 document.querySelectorAll('#genres button,#sorts button').forEach(btn=>btn.addEventListener('click',()=>{btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}));
 document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLocaleLowerCase('vi');document.querySelectorAll('.rank,.update,.bookrow').forEach(row=>{row.style.display=row.textContent.toLocaleLowerCase('vi').includes(q)?'':'none'})});

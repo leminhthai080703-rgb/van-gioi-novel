@@ -13,7 +13,16 @@
 <section class="panel"><h2>Đọc gần đây</h2><div class="bookrow"><div class="mini-cover">☯</div><div><b>Nghịch Thiên Tu Tiên</b><small>Chương 630 · Con đường phía trước</small><small style="color:var(--gold)">Tiến độ minh họa: 68%</small></div></div><div class="bookrow"><div class="mini-cover">✧</div><div><b>Vạn Cổ Kiếm Tôn</b><small>Chương 128 · Kiếm ý thức tỉnh</small><small style="color:var(--gold)">Tiến độ minh họa: 42%</small></div></div></section>
 <section class="panel"><h2>Thành tựu đã đạt</h2><span class="badge">✦ Bước chân đầu tiên</span><span class="badge">📖 Độc giả chăm chỉ</span><span class="badge">☆ Người yêu tiên hiệp</span><div class="hint">Huy hiệu sẽ được trao theo hoạt động hợp lệ khi hệ thống tài khoản hoàn thiện.</div></section>
 <section class="panel"><div class="realmrow"><h2 style="margin:0">Bảng xếp hạng tu vi</h2><span class="rank">#128</span></div><div class="bookrow"><span class="rank">01</span><div><b>Thiên Đạo Độc Tôn</b><small>Thánh Nhân · 2.450.000 điểm</small></div></div><div class="bookrow"><span class="rank">02</span><div><b>Kiếm Vũ Cửu Thiên</b><small>Chuẩn Thánh · 1.780.000 điểm</small></div></div><div class="bookrow"><span class="rank">03</span><div><b>Mộng Hồi Tiên Lộ</b><small>Hỗn Nguyên Kim Tiên · 1.120.000 điểm</small></div></div></section>
-</main><nav><a href="index.html"><b>⌂</b>Trang chủ</a><a href="#"><b>⌕</b>Khám phá</a><a href="#"><b>▤</b>Tủ sách</a><a href="#"><b>♛</b>Xếp hạng</a><a class="active" href="#"><b>♙</b>Cá nhân</a></nav><div class="toast" id="toast"></div>
+</main><nav class="vg-nav">
+<a href="index.html" data-page="home"><b>⌂</b>Trang chủ</a>
+<a href="explore.html" data-page="explore"><b>⌕</b>Khám phá</a>
+<a href="bookshelf.html" data-page="bookshelf"><b>▤</b>Tủ sách</a>
+<a href="ranking.html" data-page="ranking"><b>♜</b>Xếp hạng</a>
+<a href="profile.html" data-page="profile"><b>◉</b>Cá nhân</a>
+</nav>
+<script>
+(()=>{const file=location.pathname.split('/').pop()||'index.html';const map={'index.html':'home','explore.html':'explore','bookshelf.html':'bookshelf','ranking.html':'ranking','profile.html':'profile'};const current=map[file];document.querySelectorAll('.vg-nav a').forEach(a=>{if(a.dataset.page===current)a.classList.add('active')})})();
+</script><div class="toast" id="toast"></div>
 <script>
 const realms=[["Phàm Nhân",0],["Luyện Khí",100],["Trúc Cơ",500],["Kim Đan",1500],["Nguyên Anh",3500],["Hóa Thần",7000],["Luyện Hư",12000],["Hợp Thể",20000],["Đại Thừa",32000],["Tán Tiên",50000],["Chân Tiên",75000],["Địa Tiên",110000],["Thiên Tiên",160000],["Huyền Tiên",230000],["Kim Tiên",330000],["Thái Ất Kim Tiên",470000],["Đại La Kim Tiên",670000],["Hỗn Nguyên Kim Tiên",950000],["Chuẩn Thánh",1350000],["Thánh Nhân",2000000]];
 let xp=0,realmIndex=0;
