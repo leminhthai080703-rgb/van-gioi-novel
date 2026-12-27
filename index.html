@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d2939">
+<title>Vạn Giới – Thế giới truyện vô tận</title>
+<style>
+:root{--bg:#202a38;--head:#1d2939;--panel:#302613;--panel2:#40351f;--gold:#f0bc28;--gold2:#e9c46a;--text:#f6f3ec;--muted:#aeb6c3;--line:#51452c;--blue:#60a5fa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:86px}
+header{position:sticky;top:0;z-index:20;background:var(--head);padding:calc(env(safe-area-inset-top) + 10px) 16px 12px;box-shadow:0 4px 18px #0003}
+.brandline{text-align:center;font-size:20px;font-weight:850;letter-spacing:2px;color:var(--gold2);padding:2px 0 12px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:9px}.logo{width:42px;height:42px;border:1px solid #9d7937;border-radius:13px;display:grid;place-items:center;color:var(--gold2);font-size:25px;background:#302613}.brand strong{color:#f4d995}.brand small{display:block;color:var(--muted);font-size:11px}.icons{display:flex;gap:18px;color:#d8dde5;font-size:21px}
+main{max-width:760px;margin:auto;padding:14px 12px 24px}.panel{background:var(--panel);border:1px solid #493818;border-radius:22px;padding:17px 15px;margin:0 0 17px;box-shadow:0 5px 14px #0002}
+h2{font-size:18px;color:var(--gold);margin:0;font-weight:850}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.link{color:var(--blue);font-size:14px;text-decoration:none}
+.bookrow{display:flex;gap:13px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.bookrow:last-child{border:0}.cover{width:72px;height:96px;flex:0 0 72px;border-radius:7px;background:linear-gradient(145deg,#8a5b29,#192b42 55%,#111);display:grid;place-items:center;text-align:center;color:#f5d78b;font-weight:800;font-size:12px;padding:5px;box-shadow:0 4px 12px #0005}.cover.red{background:linear-gradient(145deg,#9a2e27,#24151d 65%,#101827)}.cover.blue{background:linear-gradient(145deg,#5b86a8,#1c2944 60%,#111)}.bookinfo{min-width:0;flex:1}.bookinfo strong{display:block;font-size:15px;line-height:1.35}.muted{color:var(--muted);font-size:13px;margin-top:5px}.progress{height:6px;background:#51452c;border-radius:99px;margin:8px 0 5px;overflow:hidden}.progress span{display:block;width:58%;height:100%;background:var(--gold2);border-radius:99px}
+input{width:100%;border:1px solid #574522;background:#241f14;color:white;border-radius:12px;padding:13px 14px;font-size:15px;outline:none;margin-bottom:12px}input::placeholder{color:#a99e89}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip,.sort{border:1px solid #574522;background:var(--panel2);color:#d6cbb5;border-radius:10px;padding:8px 11px;font-size:13px}.chip.active,.sort.active{background:#70531d;color:#fff0c2;border-color:#a47a2d}
+.rank{display:flex;align-items:center;gap:13px;padding:11px 0;border-bottom:1px solid var(--line)}.rank:last-child{border:0}.num{font-size:20px;font-weight:850;color:#9ca3af;width:22px}.rank:nth-of-type(2) .num,.rank:nth-of-type(3) .num,.rank:nth-of-type(4) .num{color:#e9b83e}.rankname{font-weight:650;flex:1}.rankviews{color:#8994a4;font-size:12px;white-space:nowrap}
+.update{padding:13px 0;border-bottom:1px solid var(--line)}.update:last-child{border:0}.update strong{display:block;font-size:15px}.update-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;margin-top:6px}
+.realm{display:flex;align-items:center;gap:12px}.realm-icon{width:52px;height:52px;display:grid;place-items:center;background:#4b381b;border-radius:14px;color:#f1c45a;font-size:25px}.realmbar{height:7px;background:#51452c;border-radius:99px;margin-top:9px}.realmbar span{display:block;width:0;height:100%;background:#e6b844;border-radius:99px}
+footer{text-align:center;color:#929baa;font-size:13px;padding:15px 18px 28px}
+nav{position:fixed;z-index:30;bottom:0;left:0;right:0;background:#172131;border-top:1px solid #344258;padding:9px 6px calc(env(safe-area-inset-bottom) + 8px);display:flex;justify-content:space-around}
+nav a{color:#aab4c2;text-decoration:none;text-align:center;font-size:11px;min-width:52px}nav a b{display:block;font-size:20px;font-weight:500;margin-bottom:2px}nav a.active{color:var(--gold2)}
+@media(min-width:700px){main{padding:24px 18px;display:grid;grid-template-columns:1fr 1fr;gap:17px;align-items:start}.panel{margin:0}.wide{grid-column:1/-1}header{padding-left:max(20px,calc((100vw - 760px)/2));padding-right:max(20px,calc((100vw - 760px)/2))}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brandline">VẠN GIỚI</div>
+ <div class="toolbar">
+  <div class="brand"><div class="logo">✦</div><div><strong>Vạn Giới</strong><small>Thế giới truyện vô tận</small></div></div>
+  <div class="icons"><span aria-label="Tìm kiếm">⌕</span><span aria-label="Thông báo">♧</span><span aria-label="Tài khoản">◉</span></div>
+ </div>
+</header>
+<main>
+ <section class="panel wide">
+  <div class="section-head"><h2>TRUYỆN VỪA ĐỌC</h2><a class="link" href="#library">Xem tất cả →</a></div>
+  <div class="bookrow"><div class="cover blue">NGHỊCH<br>THIÊN<br>TU TIÊN</div><div class="bookinfo"><strong>Nghịch Thiên Tu Tiên</strong><div class="muted">Tiên hiệp · Chương 630/1085</div><div class="progress"><span></span></div><a class="link" href="#updates">Đọc tiếp →</a></div></div>
+  <div class="bookrow"><div class="cover red">TRƯỜNG<br>SINH<br>CẦU TIÊN</div><div class="bookinfo"><strong>Trường Sinh Cầu Tiên</strong><div class="muted">Tiên hiệp · Chương 344/432</div><a class="link" href="#updates">Đọc tiếp →</a></div></div>
+ </section>
+ <section class="panel wide" id="library">
+  <div class="section-head"><h2>THƯ VIỆN TRUYỆN</h2><a class="link" href="#top">Khám phá →</a></div>
+  <input id="search" type="search" placeholder="⌕  Tìm tên truyện, tác giả...">
+  <div class="muted" style="margin:0 0 9px">Thể loại phổ biến</div>
+  <div class="chips" id="genres"><button class="chip active">Tất cả</button><button class="chip">Tiên hiệp</button><button class="chip">Huyền huyễn</button><button class="chip">Đô thị</button><button class="chip">Kiếm hiệp</button><button class="chip">Ngôn tình</button><button class="chip">Trọng sinh</button><button class="chip">Xuyên không</button></div>
+  <div class="muted" style="margin:15px 0 9px">Sắp xếp truyện</div>
+  <div class="chips" id="sorts"><button class="sort active">Mới cập nhật</button><button class="sort">Mới thêm</button><button class="sort">Lượt xem</button><button class="sort">Đề cử</button></div>
+ </section>
+ <section class="panel" id="top">
+  <div class="section-head"><h2>TOP ĐỀ CỬ</h2><a class="link" href="#library">Xem tất cả</a></div>
+  <div class="rank"><span class="num">1</span><span class="rankname">Đại Đạo Độc Hành</span><span class="rankviews">3.2M</span></div>
+  <div class="rank"><span class="num">2</span><span class="rankname">Vạn Cổ Thần Đế</span><span class="rankviews">1.9M</span></div>
+  <div class="rank"><span class="num">3</span><span class="rankname">Tiên Nghịch</span><span class="rankviews">1.1M</span></div>
+  <div class="rank"><span class="num">4</span><span class="rankname">Phàm Nhân Tu Tiên</span><span class="rankviews">609K</span></div>
+  <div class="rank"><span class="num">5</span><span class="rankname">Kiếm Đạo Độc Tôn</span><span class="rankviews">502K</span></div>
+ </section>
+ <section class="panel" id="updates">
+  <div class="section-head"><h2>VỪA LÊN CHƯƠNG</h2><a class="link" href="#updates">Xem tất cả</a></div>
+  <div class="update"><strong>Kiếm Đạo Độc Tôn</strong><div class="update-meta"><span>Tác giả · Tiên hiệp</span><span>Chương 258</span></div></div>
+  <div class="update"><strong>Ta Có Một Sơn Trại</strong><div class="update-meta"><span>Tác giả · Đô thị</span><span>Chương 216</span></div></div>
+  <div class="update"><strong>Con Đường Tu Tiên</strong><div class="update-meta"><span>Tác giả · Huyền huyễn</span><span>Chương 515</span></div></div>
+  <div class="update"><strong>Trường Sinh Bất Tử</strong><div class="update-meta"><span>Tác giả · Tiên hiệp</span><span>Chương 319</span></div></div>
+ </section>
+ <section class="panel wide">
+  <div class="section-head"><h2>MỚI HOÀN THÀNH</h2><a class="link" href="#library">Xem tất cả</a></div>
+  <div class="bookrow"><div class="cover">THIÊN<br>KIM TU<br>TIÊN</div><div class="bookinfo"><strong>Thiên Kim Tu Tiên</strong><div class="muted">438 chương · Hoàn thành</div></div></div>
+  <div class="bookrow"><div class="cover red">VẠN CỔ<br>TRƯỜNG<br>SINH</div><div class="bookinfo"><strong>Vạn Cổ Trường Sinh</strong><div class="muted">221 chương · Hoàn thành</div></div></div>
+ </section>
+ <section class="panel wide">
+  <div class="section-head"><h2>HÀNH TRÌNH TU LUYỆN</h2><a class="link" href="#realm">Chi tiết →</a></div>
+  <div class="realm"><div class="realm-icon">♨</div><div style="flex:1"><strong>Phàm Nhân</strong><div class="muted">0 / 100 tu vi · Tích lũy để đột phá</div></div></div>
+  <div class="realmbar"><span></span></div>
+ </section>
+</main>
+<footer>VẠN GIỚI · Thế giới truyện vô tận<br>Đọc truyện thuận tiện trên mọi thiết bị.</footer>
+<nav><a class="active" href="#"><b>⌂</b>Trang chủ</a><a href="#library"><b>⌕</b>Khám phá</a><a href="#library"><b>▤</b>Tủ sách</a><a href="#top"><b>♜</b>Xếp hạng</a><a href="#realm"><b>◉</b>Cá nhân</a></nav>
+<script>
+document.querySelectorAll('#genres button,#sorts button').forEach(btn=>btn.addEventListener('click',()=>{btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}));
+document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLocaleLowerCase('vi');document.querySelectorAll('.rank,.update,.bookrow').forEach(row=>{row.style.display=row.textContent.toLocaleLowerCase('vi').includes(q)?'':'none'})});
+</script>
+</body></html>
