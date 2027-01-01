@@ -4,5 +4,5 @@
  */
 window.VAN_GIOI_SUPABASE = {
   url: 'https://uislvuvqxnkbxeqvmdny.supabase.co',
-  publishableKey: 'DAN_PUBLISHABLE_KEY_VAO_DAY'
+  publishableKey: sb_publishable_1pIe7sq9HmsAS2f1bNg1gw_GLLmxFme
 };
