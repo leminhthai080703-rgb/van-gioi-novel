@@ -87,4 +87,8 @@ nav a{color:#aab4c2;text-decoration:none;text-align:center;font-size:11px;min-wi
 document.querySelectorAll('#genres button,#sorts button').forEach(btn=>btn.addEventListener('click',()=>{btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}));
 document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLocaleLowerCase('vi');document.querySelectorAll('.rank,.update,.bookrow').forEach(row=>{row.style.display=row.textContent.toLocaleLowerCase('vi').includes(q)?'':'none'})});
 </script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/app.js"></script>
 </body></html>

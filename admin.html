@@ -32,4 +32,8 @@ function showTab(id,el){document.querySelectorAll('.tabcontent').forEach(x=>x.cl
 function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(window.tt);window.tt=setTimeout(()=>e.style.display='none',2200)}
 function decide(btn,yes){let row=btn.closest('tr');row.cells[3].innerHTML=yes?'<span class="status ok">Đã duyệt (demo)</span>':'<span class="status blocked">Từ chối (demo)</span>';row.cells[4].textContent='Đã xử lý';let n=document.querySelectorAll('#reviewRows .wait').length;document.getElementById('pendingCount').textContent=n;toast(yes?'Đã đánh dấu duyệt trong bản demo.':'Đã đánh dấu từ chối trong bản demo.')}
 function filterBooks(){let q=document.getElementById('bookSearch').value.toLowerCase();document.querySelectorAll('#bookRows tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q)?'':'none')}
-</script></body></html>
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/app.js"></script>
+</body></html>

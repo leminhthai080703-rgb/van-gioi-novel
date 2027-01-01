@@ -34,4 +34,8 @@ function openSettings(){document.getElementById('settings').classList.add('show'
 function closeSettings(){document.getElementById('settings').classList.remove('show')}
 function changeChapter(d){chapter=Math.max(1,chapter+d);document.getElementById('chapterTitle').textContent='Chương '+chapter+': '+(chapter===631?'Bước vào hành trình mới':'Con đường phía trước');document.getElementById('progressText').textContent='43%';window.scrollTo({top:0,behavior:'smooth'})}
 function toggleBookmark(){let b=document.getElementById('bookmark');b.textContent=b.textContent.includes('Lưu')?'★ Đã lưu':'☆ Lưu chương'}
-</script></body></html>
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/app.js"></script>
+</body></html>

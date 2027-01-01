@@ -35,4 +35,8 @@ function toggleFollow(){let b=document.getElementById('follow');let on=b.textCon
 function toggleDesc(){let d=document.getElementById('description'),b=document.getElementById('more');d.style.maxHeight=d.style.maxHeight?'':'none';b.textContent=b.textContent.includes('Thu')?'Xem thêm ↓':'Thu gọn ↑'}
 function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',1800)}
 renderChapters();
-</script></body></html>
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/app.js"></script>
+</body></html>

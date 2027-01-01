@@ -30,4 +30,8 @@ function update(){let next=realms[Math.min(realmIndex+1,19)][1],prev=realms[real
 function breakthrough(){if(realmIndex>=19){toast('Bạn đã đạt cảnh giới cao nhất!');return}if(xp<realms[realmIndex+1][1]){toast('Chưa đủ điểm để đột phá cảnh giới.');return}realmIndex++;update();toast('Chúc mừng! Đột phá '+realms[realmIndex][0]+' thành công!')}
 function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2100)}
 update();
-</script></body></html>
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/app.js"></script>
+</body></html>
