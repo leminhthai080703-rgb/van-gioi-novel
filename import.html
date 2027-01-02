@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nhập truyện - Vạn Giới</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #101722;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+    main {
+      max-width: 520px;
+      margin: 35px auto;
+      padding: 24px;
+      background: #1b2635;
+      border: 1px solid #66552e;
+      border-radius: 16px;
+    }
+    h1 { color: #e9c46a; }
+    input, button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 13px;
+      margin: 9px 0;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    input { border: 1px solid #64748b; }
+    button {
+      background: #c49a43;
+      color: #111827;
+      border: 0;
+      font-weight: bold;
+    }
+    #status { white-space: pre-wrap; color: #e9c46a; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Vạn Giới - Nhập truyện</h1>
+  <p>Đăng nhập tài khoản quản trị để tải tệp truyện lên.</p>
+
+  <input id="email" type="email" placeholder="Email quản trị">
+  <input id="password" type="password" placeholder="Mật khẩu">
+  <button id="login">Đăng nhập</button>
+
+  <section id="uploadArea" hidden>
+    <h3>Chọn tệp truyện EPUB hoặc TXT</h3>
+    <input id="file" type="file"
+      accept=".epub,.txt,application/epub+zip,text/plain">
+    <button id="upload">Tải tệp lên</button>
+    <button id="logout">Đăng xuất</button>
+  </section>
+
+  <p id="status">Chưa đăng nhập.</p>
+</main>
+
+<script>
+(async function () {
+  const cfg = window.VAN_GIOI_SUPABASE || {};
+  const status = document.getElementById('status');
+  const area = document.getElementById('uploadArea');
+
+  if (!window.supabase || !cfg.url || !cfg.publishableKey) {
+    status.textContent = 'Không tìm thấy cấu hình Supabase.';
+    return;
+  }
+
+  const db = window.supabase.createClient(
+    cfg.url, cfg.publishableKey
+  );
+
+  async function refresh() {
+    const { data } = await db.auth.getSession();
+    area.hidden = !data.session;
+    document.getElementById('login').hidden = !!data.session;
+    status.textContent = data.session
+      ? 'Đã đăng nhập. Có thể tải truyện lên.'
+      : 'Vui lòng đăng nhập.';
+  }
+
+  document.getElementById('login').onclick = async () => {
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const { error } = await db.auth.signInWithPassword({
+      email, password
+    });
+    status.textContent = error ? error.message : 'Đăng nhập thành công.';
+    await refresh();
+  };
+
+  document.getElementById('logout').onclick = async () => {
+    await db.auth.signOut();
+    await refresh();
+  };
+
+  document.getElementById('upload').onclick = async () => {
+    const file = document.getElementById('file').files[0];
+    if (!file) {
+      status.textContent = 'Bạn chưa chọn tệp.';
+      return;
+    }
+
+    if (!/\.(epub|txt)$/i.test(file.name)) {
+      status.textContent = 'Chỉ hỗ trợ EPUB và TXT.';
+      return;
+    }
+
+    if (file.size > 50 * 1024 * 1024) {
+      status.textContent = 'Tệp vượt quá giới hạn 50 MB.';
+      return;
+    }
+
+    const { data } = await db.auth.getUser();
+    if (!data.user) {
+      status.textContent = 'Phiên đăng nhập đã hết hạn.';
+      await refresh();
+      return;
+    }
+
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const path = data.user.id + '/' + Date.now() + '_' + safeName;
+
+    status.textContent = 'Đang tải lên...';
+
+    const { error } = await db.storage
+      .from('novel-imports')
+      .upload(path, file, { upsert: false });
+
+    status.textContent = error
+      ? 'Tải lên thất bại: ' + error.message
+      : 'Tải tệp thành công!\nĐường dẫn: ' + path;
+  };
+
+  await refresh();
+})();
+</script>
+</body>
+</html>
